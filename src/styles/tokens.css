@@ -1,0 +1,45 @@
+/**
+ * Design tokens extracted from the invitation design system (see README §3).
+ *
+ * The page is a deep maroon canvas. A centered ornate card sits on it: the
+ * original card's cream/tan border (with its corner flourishes) frames a rose
+ * panel, and all content lives on that rose panel. Change the palette here and
+ * the whole site recolors.
+ */
+:root {
+  /* Color */
+  --maroon: #380012;      /* deep maroon page background */
+  --maroon-deep: #2A000D; /* vignette depth at the edges */
+  --maroon-glow: #6E2133; /* soft radial glow behind the card */
+  --rose: #81585E;        /* rose panel — the card's content background */
+  --cream: #E8E2D6;       /* primary text + light flourishes */
+  --divider: #FAF6F1;     /* brightest hairlines + diamonds */
+  --deckle: #E3D6C1;      /* warm cream/tan of the ornate border */
+
+  /* Typography */
+  --font-english: 'Monterchi Serif', 'Times New Roman', serif;
+  --font-arabic: 'Felfel', serif;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-gap: clamp(3.5rem, 9vw, 7rem);
+  --fs-eyebrow: clamp(0.72rem, 1.8vw, 0.95rem);
+  --garland-w: clamp(10rem, 24vw, 16rem);
+
+  /* Ornate card frame */
+  --frame-margin: clamp(0.75rem, 3vw, 3rem);   /* deep maroon gap around card */
+  --frame-border: clamp(2.5rem, 9vw, 6rem);    /* rendered ornate border width */
+  --frame-width: min(94vw, 42rem);             /* centered portrait card width */
+  --frame-inset: clamp(1.75rem, 6vw, 4rem);    /* rose panel padding */
+}
+
+/* Wide desktop: the ornate card becomes a full-width page surface — a slim
+   deep-maroon halo frames the viewport, not a centered portrait card. */
+@media (min-width: 768px) {
+  :root {
+    --frame-margin: clamp(1rem, 2.5vw, 2.5rem);
+    --frame-width: calc(100vw - 2 * var(--frame-margin));
+    --frame-border: clamp(3rem, 8vw, 6rem);
+    --frame-inset: clamp(3rem, 7vw, 6rem);
+  }
+}

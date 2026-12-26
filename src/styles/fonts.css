@@ -1,0 +1,23 @@
+/**
+ * Self-hosted fonts. Both faces are embedded at build time so the invitation
+ * renders identically offline with no external requests.
+ *
+ * - "Monterchi Serif" is the subset extracted from the original PDF export
+ *   (the trial `.ttf` files in the repo root have broken digit glyphs).
+ * - "Felfel" is the Arabic display face.
+ */
+@font-face {
+  font-family: 'Felfel';
+  src: url('../assets/fonts/Felfel.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Monterchi Serif';
+  src: url('../assets/fonts/MonterchiSerif-Regular-subset.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
