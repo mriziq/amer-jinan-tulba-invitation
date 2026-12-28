@@ -392,12 +392,14 @@ body {
   opacity: 0.72;
 }
 
-/* Tall floral footer ornament — the original PNG at its natural 144×494 size,
-   recolored cream by FloralBottom's mask. Bold, solid, centered, subtle. */
+/* The original ornament, traced and cropped to its visible bounds. */
 .closing__floral {
-  width: 144px;
-  height: 494px;
-  margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+  width: 65px;
+  height: 267px;
+  margin: clamp(1.25rem, 3.5vh, 2.5rem) auto 0;
+  background: var(--cream);
+  -webkit-mask: url('../assets/images/footer-floral.svg') center / contain no-repeat;
+  mask: url('../assets/images/footer-floral.svg') center / contain no-repeat;
   opacity: 0.85;
 }
 

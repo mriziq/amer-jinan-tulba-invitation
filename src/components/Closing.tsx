@@ -1,5 +1,4 @@
 import { invitation } from '../data/invitation';
-import { FloralBottom } from './FloralBottom';
 import { Reveal } from './Reveal';
 
 /** Footer: a closing sentiment anchored by the couple's names and the date. */
@@ -16,7 +15,7 @@ export function Closing() {
       </Reveal>
 
       <Reveal delay={240}>
-        <FloralBottom className="closing__floral" />
+        <div className="closing__floral" aria-hidden="true" />
       </Reveal>
     </footer>
   );
