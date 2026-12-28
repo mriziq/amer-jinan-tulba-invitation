@@ -25,6 +25,33 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ---- Opening ----------------------------------------------------------- */
+
+.loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+}
+
+.loading__floral,
+.closing__floral {
+  width: 65px;
+  height: 267px;
+  background: var(--floral-dark);
+  -webkit-mask: url('../assets/images/footer-floral.svg') center / contain no-repeat;
+  mask: url('../assets/images/footer-floral.svg') center / contain no-repeat;
+}
+
+.loading__floral {
+  animation: loading-pulse 1.5s ease-in-out both;
+}
+
+@keyframes loading-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
 /* ---- Site shell -------------------------------------------------------- */
 
 .site {
@@ -394,12 +421,7 @@ body {
 
 /* The original ornament, traced and cropped to its visible bounds. */
 .closing__floral {
-  width: 65px;
-  height: 267px;
   margin: clamp(1.25rem, 3.5vh, 2.5rem) auto 0;
-  background: var(--cream);
-  -webkit-mask: url('../assets/images/footer-floral.svg') center / contain no-repeat;
-  mask: url('../assets/images/footer-floral.svg') center / contain no-repeat;
   opacity: 0.85;
 }
 
@@ -469,6 +491,7 @@ body {
     transition: none;
   }
 
+  .loading__floral,
   .hero *,
   .frame,
   .frame::after {
