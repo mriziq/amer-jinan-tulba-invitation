@@ -91,38 +91,25 @@ body {
   }
 }
 
-/* A soft cream sheen travels slowly around the ornate border — a metallic
-   glint that keeps the frame alive. The pseudo-element is masked to the border
-   ring only (full mask minus the content box), so the rose panel is untouched. */
+/* Gentle ambient light on the frame, kept away from the invitation text. */
 .frame::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--frame-border));
   z-index: 2;
   pointer-events: none;
   padding: var(--frame-border);
-  background: linear-gradient(
-    100deg,
-    rgba(250, 246, 241, 0) 40%,
-    rgba(250, 246, 241, 0.32) 50%,
-    rgba(250, 246, 241, 0) 60%
-  );
-  background-size: 220% 100%;
-  background-repeat: no-repeat;
+  background: radial-gradient(ellipse at 50% 0%, rgba(250, 246, 241, 0.13), transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: frame-sheen 7s ease-in-out infinite;
+  animation: frame-light 16s ease-in-out infinite;
 }
 
-@keyframes frame-sheen {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+@keyframes frame-light {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
 }
 
 /* ---- Shared ornament ---------------------------------------------------- */
@@ -306,8 +293,15 @@ body {
   flex-direction: column;
 }
 
-/* Wide desktop: spread DATE / TIME / VENUE across the full rose panel with
-   vertical hairlines between them, instead of a single stacked column. */
+.details__item {
+  padding: clamp(1.5rem, 4vh, 2.6rem) 0;
+  border-top: 1px solid rgba(232, 226, 214, 0.22);
+}
+
+.details__item:last-child {
+  border-bottom: 1px solid rgba(232, 226, 214, 0.22);
+}
+
 @media (min-width: 768px) {
   .details__list {
     display: grid;
@@ -316,27 +310,12 @@ body {
 
   .details__item {
     border-top: 0;
-    border-bottom: 0;
     border-left: 1px solid rgba(232, 226, 214, 0.22);
     padding: 0 clamp(1.5rem, 3vw, 3.5rem);
   }
 
-  .details__item:first-child {
-    border-left: 0;
-  }
-
-  .details__item:last-child {
-    border-bottom: 0;
-  }
-}
-
-.details__item {
-  padding: clamp(1.5rem, 4vh, 2.6rem) 0;
-  border-top: 1px solid rgba(232, 226, 214, 0.22);
-}
-
-.details__item:last-child {
-  border-bottom: 1px solid rgba(232, 226, 214, 0.22);
+  .details__item:first-child { border-left: 0; }
+  .details__item:last-child { border-bottom: 0; }
 }
 
 .details__label {
