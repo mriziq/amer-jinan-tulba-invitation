@@ -9,3 +9,7 @@ dist
 
 # Local env
 *.local
+
+# Private guest lists, invitation links, and local Cloudflare state
+private/
+.wrangler/

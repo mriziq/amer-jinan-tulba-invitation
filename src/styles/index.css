@@ -502,3 +502,22 @@ body {
     animation: none;
   }
 }
+
+/* RSVP uses a complete serif for guest names and form text. */
+.rsvp__form-wrap { max-width: 36rem; margin: 3rem auto 0; }
+.rsvp__form, .rsvp__confirmation { display: grid; gap: 1.4rem; padding: clamp(1.5rem, 5vw, 3rem); background: rgba(56, 0, 18, 0.22); border: 1px solid rgba(232, 226, 214, 0.35); font-family: Georgia, serif; text-align: left; line-height: 1.5; }
+.rsvp__form h2, .rsvp__confirmation h2 { font-weight: 400; font-size: 2rem; text-align: center; }
+.rsvp__form > p, .rsvp__confirmation p { text-align: center; }
+.rsvp__form fieldset { border: 0; border-top: 1px solid rgba(232, 226, 214, 0.3); padding-top: 1rem; min-width: 0; }
+.rsvp__form legend { padding-right: 0.6rem; font-size: 1.15rem; }
+.rsvp__choices { display: grid; gap: 0.75rem; }
+.rsvp__form label { cursor: pointer; }
+.rsvp__form input[type='radio'], .rsvp__form input[type='checkbox'] { accent-color: var(--maroon); margin-right: 0.4rem; }
+.rsvp__field { display: grid; gap: 0.5rem; margin-top: 0.8rem; }
+.rsvp__field input { width: 100%; padding: 0.8rem; border: 1px solid var(--deckle); border-radius: 0; background: var(--cream); color: var(--maroon); font: 1rem Georgia, serif; }
+.rsvp__button, .rsvp__back, .rsvp__confirmation button { cursor: pointer; font: 1rem Georgia, serif; }
+.rsvp__button { padding: 0.9rem 1.5rem; border: 1px solid var(--cream); background: var(--cream); color: var(--maroon); }
+.rsvp__button:disabled { opacity: 0.7; cursor: wait; }
+.rsvp__back, .rsvp__confirmation button { border: 0; color: var(--cream); background: transparent; text-decoration: underline; }
+.rsvp__error { color: #fff; font-weight: bold; }
+.rsvp__form :focus-visible, .rsvp__confirmation :focus-visible { outline: 2px solid white; outline-offset: 3px; }
